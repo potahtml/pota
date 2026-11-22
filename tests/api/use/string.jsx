@@ -61,6 +61,9 @@ await test('string - wholeNumber and isEmoji cover numeric and emoji helpers', e
 	expect(wholeNumber(Number.NaN)).toBe(0)
 	expect(isEmoji('hello 😀')).toBe(true)
 	expect(isEmoji('hello')).toBe(false)
+	expect(isEmoji('🪿')).toBe(true)
+	expect(isEmoji('👍🏽')).toBe(true)
+	expect(isEmoji('#')).toBe(false)
 })
 
 await test('string - hash creates deterministic digests', async expect => {
