@@ -428,7 +428,7 @@ export function createReactiveSystem() {
 	class Derived extends Memo {
 		value = nothing
 
-		isResolved;
+		isResolved
 
 		/**
 		 * Holds the error of the last failed attempt (rejected promise
@@ -1284,7 +1284,13 @@ export function createReactiveSystem() {
 			if (wroteValue === undefined) wroteValue = { value: false }
 
 			syncEffect(() =>
-				withValue(value(), fn, writeDefaultValue, wroteValue, onReject),
+				withValue(
+					value(),
+					fn,
+					writeDefaultValue,
+					wroteValue,
+					onReject,
+				),
 			)
 		} else if (isArray(value)) {
 			// TODO maybe do same for objects ...

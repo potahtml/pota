@@ -216,6 +216,8 @@ render(Counter) // target defaults to document.body
   component utility types (`Component<P>`, `ParentComponent<P>`,
   `FlowComponent<P, C>`, `ComponentProps<T>`, `Accessor<T>`, …) are
   ambient — available without imports.
+- A JavaScript app needs both in a `jsconfig.json` too, or editors
+  check its JSX against React's types (see the TypeScript guide).
 - Custom elements: augment the **global** `JSX` namespace — not
   `declare module 'pota'` (that augmentation does not take):
 

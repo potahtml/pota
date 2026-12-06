@@ -15,6 +15,14 @@ pota ships a set of ambient component-utility types in
 `"jsxImportSource": "pota"`, these types are globally available — no
 import line needed.
 
+A JavaScript app needs `"jsx": "react-jsx"` and
+`"jsxImportSource": "pota"` in a `jsconfig.json` too, even
+when its bundler already compiles JSX with pota. Without one, the
+editor's language server checks JSX against React's types, which it
+downloads for any `.jsx` file, and on a large enough component it can
+run out of memory. `"typeAcquisition": { "enable": false }` stops that
+download.
+
 ## Utility types
 
 | name                  | shape                                                  | what it's for                                                                         |
