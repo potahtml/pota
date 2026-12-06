@@ -114,7 +114,9 @@ export const wholeNumber = num => +num | 0
  * @returns {boolean}
  * @url https://pota.quack.uy/use/string/isEmoji
  */
-export const isEmoji = value => /\p{RGI_Emoji}/v.test(value)
+// Extended_Pictographic takes those shown as text unless a variation selector follows, as ❤ and ©
+export const isEmoji = value =>
+	/\p{RGI_Emoji}|\p{Extended_Pictographic}/v.test(value)
 
 /**
  * Compares two values, producing human-readable diffs for multiline
