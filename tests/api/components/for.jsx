@@ -1442,3 +1442,29 @@ await test('For - permutation updates reactive indices', expect => {
 
 	dispose()
 })
+
+await test('For - a removed row reading the list by index does not update before it is disposed', expect => {
+	const list = signal([{ name: 'a' }, { name: 'b' }])
+	const seen = []
+	const dispose = render(
+		<For each={() => list.read().map((item, index) => index)}>
+			{index => (
+				<Show
+					when={() => {
+						seen.push(list.read()[index])
+						return true
+					}}
+				>
+					<p>{list.read()[index].name}</p>
+				</Show>
+			)}
+		</For>,
+	)
+	expect(body()).toBe('<p>a</p><p>b</p>')
+
+	list.write([{ name: 'a' }])
+	expect(body()).toBe('<p>a</p>')
+	expect(seen.includes(undefined)).toBe(false)
+
+	dispose()
+})

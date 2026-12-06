@@ -941,7 +941,8 @@ export function createReactiveSystem() {
 					node.state && ancestors.push(node)
 
 					node = node.owner
-				} while (node && node.updatedAt < Time)
+					// a root, as a `map` row is, has no `updatedAt`: walk past it to the computation owning it
+				} while (node && !(node.updatedAt >= Time))
 
 				for (let i = ancestors.length - 1, updates; i >= 0; i--) {
 					node = ancestors[i]
