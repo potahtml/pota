@@ -66,6 +66,28 @@ enable it automatically; their production builds import
 migration — only code relying on the production `TypeError` when
 mutating `props` behaves differently.
 
+## `mutable(map)` makes the Map's object keys mutable too (0.22.236)
+
+Wrapping a `Map` now replaces its object keys with their `mutable`
+proxies, in the original Map, as its values already were, so lookups
+through the store agree whether given the raw key or its proxy. Code
+that kept the raw Map and reads it with a raw object key no longer
+finds the entry — read through the store instead:
+
+```js
+const raw = new Map([[key, 1]])
+const store = mutable(raw)
+
+// before
+raw.get(key) // 1
+
+// after
+raw.get(key) // undefined, the Map holds mutable(key) now
+store.get(key) // 1
+```
+
+A plain object used as a key is made mutable in place, as values are.
+
 ## Babel preset requires Babel 8 (0.22.235)
 
 `pota/babel-preset` now peer-depends on **Babel 8** (`@babel/* ^8.0.0`).
