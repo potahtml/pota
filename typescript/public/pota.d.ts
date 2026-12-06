@@ -32,12 +32,15 @@ type Accessed<T, D extends Budget = []> =
 								? Accessed<R, Bump<D>>
 								: T
 
-type Attribute<T> =
-	| (() => Attribute<T>)
-	| PromiseLike<Attribute<T>>
+/** What `withValue` unwraps: functions, promises and signals, down to a `T`. */
+type Resolvable<T> =
+	| (() => Resolvable<T>)
+	| PromiseLike<Resolvable<T>>
 	| SignalAccessor<T>
 	| T
-	| false
+
+/** `false` removes the attribute, like `null`/`undefined`. */
+type Attribute<T> = Resolvable<T | false>
 
 /**
  * Result of recursively invoking functions and flattening nested

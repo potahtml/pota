@@ -40,7 +40,7 @@ function setNodeStyle(style, value) {
 		style.cssText = value
 	} else if (isFunction(value)) {
 		withValue(value, value => setNodeStyle(style, value))
-	} else if (isObject(value)) {
+	} else if (value !== false && isObject(value)) {
 		for (const name in value) {
 			setStyleValue(style, name, value[name])
 		}

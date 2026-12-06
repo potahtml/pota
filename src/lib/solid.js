@@ -1261,7 +1261,7 @@ export function createReactiveSystem() {
 	 * the result to a callback
 	 *
 	 * @template T
-	 * @param {Attribute<T>} value
+	 * @param {Resolvable<T>} value
 	 * @param {(value: T) => void} fn
 	 */
 	function withValue(
