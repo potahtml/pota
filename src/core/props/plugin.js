@@ -67,7 +67,7 @@ export const propsPluginNS = (NSName, fn, onMicrotask) => {
 /**
  * Internal helper to register a prop plugin in a plugin store
  *
- * @param {typeof plugins} plugins - Plugin store to register in
+ * @param {Map<string, Function>} plugins - Plugin store to register in
  * @param {string} name - Name of the plugin/prop
  * @param {Function} fn - Handler function to run when prop is found
  * @param {boolean} [onMicrotask=true] - Whether to run on microtask.

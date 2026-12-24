@@ -46,10 +46,15 @@ export function setClassList(node, value, prev) {
 	if (isString(value) || value == null) {
 		// an array prev cleaned itself up (see the array branch) and
 		// may hold raw functions that classList would reject
-		prev && !isArray(prev) && _setClassListValue(node, prev, false)
-		value && _setClassListValue(node, value, true)
+		prev &&
+			!isArray(prev) &&
+			_setClassListValue(node, /** @type {string} */ (prev), false)
+		value &&
+			_setClassListValue(node, /** @type {string} */ (value), true)
 	} else if (isArray(value)) {
-		prev && !isArray(prev) && _setClassListValue(node, prev, false)
+		prev &&
+			!isArray(prev) &&
+			_setClassListValue(node, /** @type {string} */ (prev), false)
 
 		/**
 		 * Resolve items (functions/promises) like attribute arrays do.
@@ -74,7 +79,11 @@ export function setClassList(node, value, prev) {
 		}
 	} else if (isFunction(value)) {
 		withPrevValue(value, (value, prev) => {
-			setClassList(node, value, prev)
+			setClassList(
+				node,
+				/** @type {object | string} */ (value),
+				/** @type {object | string} */ (prev),
+			)
 		})
 	}
 }

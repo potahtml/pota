@@ -110,7 +110,7 @@ export const stringifySorted = o => {
 	return stringifyReadable(sort(o))
 }
 
-/** @param {(resolve: (value: unknown) => void, reject: (reason?: any) => void) => void} fn */
+/** @param {(resolve: (value?: unknown) => void, reject: (reason?: any) => void) => void} fn */
 export const promise = fn => new Promise(fn)
 
 /**
@@ -491,7 +491,7 @@ export const isConfigurable = (target, key, value) => {
  *
  * @template T
  * @param {T} value
- * @returns {value is ((...args:unknown[])=>T)}
+ * @returns {value is T & ((...args: unknown[]) => T)}
  */
 export const isFunction = value => typeof value === 'function'
 
@@ -516,8 +516,7 @@ export const isNullUndefined = value => value == null
 /**
  * Returns `true` when typeof of value is object and not null
  *
- * @template T
- * @param {T} value
+ * @param {unknown} value
  * @returns {value is object}
  */
 export const isObject = value =>

@@ -39,8 +39,7 @@ export function store(source, clone) {
 	const setStore = fn => {
 		batch(() => untrack(() => fn(draft)))
 	}
-	return /** @type {import('#type/store.d.ts').Store<T>} */ ([
-		draft,
-		setStore,
-	])
+	return /** @type {import('#type/store.d.ts').Store<T>} */ (
+		/** @type {unknown} */ ([draft, setStore])
+	)
 }

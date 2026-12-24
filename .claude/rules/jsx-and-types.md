@@ -63,12 +63,15 @@ Applied in pota:
 - `Context<T>.Provider` — full-`T` (strict) → `Partial<T>` →
   `{ [K in keyof T]?: Accessor<T[K]> }` (reactive per-key override)
   last.
-- `Component()` — three-overload intersection: (1) factory form (one
+- `Component()` — intersection of overloads: (1) factory form (one
   arg); (2) intrinsic tag — props checked strictly against
-  `ComponentProps<T>` so excess props error; (3)
-  function/class/element with free `P`, last, to preserve a generic
-  component's inner `T` (which would otherwise collapse to `unknown`).
-  String tags match (2); generic functions skip to (3).
+  `ComponentProps<T>` (plus `data-*`) so excess props error; (3) tag
+  known only at runtime (`string`, or a union with it) with free `P` —
+  `string extends T ? T : never` rejects literals, so a failed (2)
+  still errors; (4) function/class/element with free `P`, last, to
+  preserve a generic component's inner `T` (which would otherwise
+  collapse to `unknown`). Literal tags match (2); generic functions
+  skip to (4).
 
 Prefer a single `@type` intersection of call signatures over multiple
 `@overload` blocks (matches `Match`, `For`, `Range`): easier to read,

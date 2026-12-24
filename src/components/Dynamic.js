@@ -9,9 +9,9 @@ import { Component } from '../core/renderer.js'
  * @url https://pota.quack.uy/components/Dynamic
  */
 export function Dynamic(props) {
+	/** @type {JSX.ElementType | string} */
+	const component = props.component
+
 	// `component` needs to be deleted else it will end in the tag as an attribute
-	return Component(props.component, {
-		...props,
-		component: undefined,
-	})
+	return Component(component, { ...props, component: undefined })
 }

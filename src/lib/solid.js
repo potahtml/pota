@@ -424,7 +424,7 @@ export function createReactiveSystem() {
 		}
 	}
 
-	/** @template in T */
+	/** @template T */
 	class Derived extends Memo {
 		value = nothing
 
@@ -458,7 +458,6 @@ export function createReactiveSystem() {
 		 * @param {unknown[]} fn
 		 */
 		constructor(owner, fn) {
-			// @ts-expect-error
 			super(owner, fn)
 
 			return this.self()
@@ -467,9 +466,10 @@ export function createReactiveSystem() {
 		self() {
 			return assign(
 				/** @type {SignalFunction<Accessed<T>>} */ (
-					/** @type {unknown} */ (...args) => {
-						return args.length ? this.write(args[0]) : this.read()
-					}
+					/** @type {unknown} */ (
+						(...args) =>
+							args.length ? this.write(args[0]) : this.read()
+					)
 				),
 				this,
 			)
@@ -796,11 +796,10 @@ export function createReactiveSystem() {
 	 * functions and promises recursively
 	 */
 	/* #__NO_SIDE_EFFECTS__ */ const derived =
-		/** @type {import('#type/derived.d.ts').derived} */ (
-			/** @type {unknown} */ (...fn) =>
-				/** @type {import('#type/derived.d.ts').derived} */ (
-					/** @type {unknown} */ (new Derived(Owner, fn))
-				)
+		/** @type {typeof import('#type/derived.d.ts').derived} */ (
+			/** @type {unknown} */ (
+				(...fn) => new Derived(Owner, fn)
+			)
 		)
 
 	/**
@@ -825,7 +824,7 @@ export function createReactiveSystem() {
 	 *
 	 * @param {Function} fn
 	 * @param {Computation} owner
-	 * @param {Listener} [listener]
+	 * @param {Computation} [listener]
 	 */
 	function runWith(fn, owner, listener = undefined) {
 		if (listener === Listener && owner === Owner) {
@@ -1214,7 +1213,11 @@ export function createReactiveSystem() {
 		 * @returns {boolean}
 		 */
 		useContext.walk = (callback, context) =>
-			walkParents(context || useContext(), 'parent', callback)
+			walkParents(
+				/** @type {object} */ (context || useContext()),
+				'parent',
+				callback,
+			)
 
 		return useContext
 	}
@@ -1385,7 +1388,7 @@ export function createReactiveSystem() {
 		isFunction(value)
 			? track(() => resolve(getValue(value), cbs))
 			: isPromise(value)
-				? value.then(
+				? /** @type {PromiseLike<unknown>} */ (value).then(
 						owned(value => resolve(value, cbs)),
 						owned(err => {
 							throw err
@@ -1399,7 +1402,7 @@ export function createReactiveSystem() {
 	 * Unwraps functions and promises recursively canceling if owner
 	 * gets disposed
 	 *
-	 * @type {import('#type/action.d.ts').action}
+	 * @type {typeof import('#type/action.d.ts').action}
 	 */
 	const action = (...cbs) =>
 		owned((...args) => {

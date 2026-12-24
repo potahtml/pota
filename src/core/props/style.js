@@ -24,7 +24,9 @@ export const setStyle = (node, value) => {
 export const setStyleNS = (node, localName, value) => {
 	setNodeStyle(
 		node.style,
-		isObject(value) ? value : { [localName]: value },
+		isObject(value)
+			? value
+			: /** @type {JSX.StyleAttribute} */ ({ [localName]: value }),
 	)
 }
 

@@ -24,12 +24,20 @@ export const Switch = props => {
 				const r = matches().find(
 					match => !isObject(match) || !('when' in match),
 				)
-				return isObject(r) ? r.children : r
+				return isObject(r)
+					? /** @type {{ children?: JSX.Element }} */ (r).children
+					: r
 			})
 		: memo(() => resolve(props.fallback))
 
 	const match = memo(() =>
-		matches().find(match => isObject(match) && !!getValue(match.when)),
+		matches().find(
+			match =>
+				isObject(match) &&
+				!!getValue(
+					/** @type {{ when?: When<unknown> }} */ (match).when,
+				),
+		),
 	)
 
 	const value = memo(() => match() && getValue(match().when))

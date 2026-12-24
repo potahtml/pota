@@ -36,7 +36,9 @@ await test('mutation - onMutations fires when descendants are added', async expe
 		node.appendChild(document.createElement('span'))
 
 		// wait for the MutationObserver batch
-		await new Promise(r => queueMicrotask(() => r()))
+		await /** @type {Promise<void>} */ (
+			new Promise(r => queueMicrotask(() => r()))
+		)
 		await microtask()
 
 		expect(seen.length >= 1).toBe(true)
@@ -63,7 +65,9 @@ await test('mutation - mutated ref factory wires onMutations', async expect => {
 	const div = document.body.querySelector('div')
 	div.appendChild(document.createElement('em'))
 
-	await new Promise(r => queueMicrotask(() => r()))
+	await /** @type {Promise<void>} */ (
+			new Promise(r => queueMicrotask(() => r()))
+		)
 	await microtask()
 
 	expect(seen.length >= 1).toBe(true)
@@ -89,7 +93,9 @@ await test('mutation - respects custom init (attributes only)', async expect => 
 
 		// childList mutation should NOT be observed
 		node.appendChild(document.createElement('span'))
-		await new Promise(r => queueMicrotask(() => r()))
+		await /** @type {Promise<void>} */ (
+			new Promise(r => queueMicrotask(() => r()))
+		)
 		await microtask()
 
 		const childListCount = seen.filter(
@@ -99,7 +105,9 @@ await test('mutation - respects custom init (attributes only)', async expect => 
 
 		// attribute mutation SHOULD be observed
 		node.setAttribute('data-flag', '1')
-		await new Promise(r => queueMicrotask(() => r()))
+		await /** @type {Promise<void>} */ (
+			new Promise(r => queueMicrotask(() => r()))
+		)
 		await microtask()
 
 		expect(

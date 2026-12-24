@@ -86,8 +86,10 @@ const htmlArr: JSX.Element = toHTML([<div />, <span />])
 // ============================================
 // Component() runtime function
 // ============================================
-// Two overloads:
+// Overloads:
 //   Component(value)            → factory typed via ComponentProps<T>
+//   Component('tag', props)     → props checked against the tag
+//   Component(string, props)    → tag known at runtime, P inferred freely
 //   Component(value, props)     → P inferred freely from props,
 //                                 preserves generic components' inner T
 
@@ -286,6 +288,7 @@ const extraPropsCard = Component(Card, {
 const okDiv = Component('div', { class: 'a', id: 'x' })
 const okAnchor = Component('a', { href: '/x', target: '_blank' })
 const okInput = Component('input', { type: 'text', disabled: true })
+const okData = Component('div', { 'data-state': 'open', id: 'x' })
 
 // @ts-expect-error nonsense prop not on <div>
 const badDiv1 = Component('div', { nonsense: true })
@@ -293,6 +296,19 @@ const badDiv1 = Component('div', { nonsense: true })
 const badDiv2 = Component('div', { href: '/x' })
 // @ts-expect-error wrong type for tabindex
 const badDiv3 = Component('div', { tabindex: {} })
+// @ts-expect-error misspelled literal tag
+const badTag = Component('dvi', { class: 'a' })
+
+// --- Runtime-tag overload: props are inferred freely ---
+
+declare const runtimeTag: string
+const okRuntimeTag = Component(runtimeTag, { anything: 1 })
+okRuntimeTag({ anything: 2 })
+// @ts-expect-error override must match the inferred props
+okRuntimeTag({ anything: 'x' })
+
+declare const tagOrComponent: string | JSX.ElementType
+const okTagOrComponent = Component(tagOrComponent, { anything: 1 })
 
 // ============================================
 // ready / readyAsync — scheduler lifecycle

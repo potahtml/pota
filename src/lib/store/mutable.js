@@ -51,7 +51,9 @@ function createProxy(target, Handler) {
 export function mutable(value, clone) {
 	/** Return value as is when is not an object */
 	if (!isObject(value)) {
-		return value
+		return /** @type {import('#type/store.d.ts').Mutable<T>} */ (
+			value
+		)
 	}
 
 	/** Make a copy to avoid modifying original data (optional) */

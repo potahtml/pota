@@ -301,9 +301,12 @@ export const createOverlay = opts => {
 	root(dispose => {
 		rootDispose = dispose
 
+		/** @type {JSX.IntrinsicElements['div'] & { [K: `data-${string}`]: unknown }} */
 		const panelProps = {
 			class: 'pota-overlay-panel',
-			role: opts.role || 'dialog',
+			role: /** @type {JSX.IntrinsicElements['div']['role']} */ (
+				opts.role || 'dialog'
+			),
 			'data-overlay-position': opts.position,
 			// pota strips attrs whose value is boolean `false`, but the
 			// arrow CSS keys off `data-overlay-arrows="false"` — coerce

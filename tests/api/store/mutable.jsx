@@ -1621,7 +1621,7 @@ await test('mutable - class methods stay on the prototype, not copied per instan
 
 await test('mutable - non-function prototype data props are still tracked', expect => {
 	class Thing {}
-	Thing.prototype.shared = 'a'
+	/** @type {{ shared?: string }} */ (Thing.prototype).shared = 'a'
 
 	const state = mutable(new Thing())
 	const seen = []

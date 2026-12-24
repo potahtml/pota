@@ -24,5 +24,7 @@ export const A = props => {
 		replaceParams(props.href, props.params),
 	)
 
-	return Component('a', { ...props, href, params: undefined })
+	const anchorProps = { ...props, href, params: undefined }
+
+	return Component('a', anchorProps)
 }

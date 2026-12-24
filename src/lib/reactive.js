@@ -141,6 +141,7 @@ export function asyncEffect(fn) {
 	/** @type {Promise<any>[]} */
 	const queue = []
 	effect(() => {
+		/** @type {PromiseWithResolvers<void>} */
 		const { promise, resolve } = withResolvers()
 
 		queue.push(promise)

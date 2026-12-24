@@ -96,8 +96,12 @@ export const Fragment = props => props.children
  * 	): (props?: Partial<ComponentProps<T>>) => JSX.Element
  * 	<T extends keyof JSX.IntrinsicElements>(
  * 		value: T,
- * 		props: ComponentProps<T>,
+ * 		props: ComponentProps<T> & { [K: `data-${string}`]: unknown },
  * 	): (props?: Partial<ComponentProps<T>>) => JSX.Element
+ * 	<T extends string | Function | Element | object | symbol, P>(
+ * 		value: string extends T ? T : never,
+ * 		props: P,
+ * 	): (props?: Partial<P>) => JSX.Element
  * 	<T extends Function | Element | object | symbol, P>(
  * 		value: T,
  * 		props: P,
@@ -152,9 +156,16 @@ function Factory(value) {
 		}
 		case 'function': {
 			return $isComponent in value
-				? value
+				? /** @type {(props?: JSX.Props<T>) => JSX.Element} */ (value)
 				: $isClass in value
-					? markComponent(props => createClass(value, props))
+					? markComponent(props =>
+							createClass(
+								/** @type {{ new (props: any): JSX.ElementClass }} */ (
+									value
+								),
+								props,
+							),
+						)
 					: markComponent(value)
 		}
 		default: {
@@ -725,6 +736,7 @@ export function render(children, parent, options = nothing) {
  *   `DocumentFragment`)
  * @param {{ clear?: boolean; relative?: boolean }} [options] -
  *   Mounting options
+ * @returns {JSX.Element}
  * @url https://pota.quack.uy/insert
  */
 export function insert(

@@ -7,6 +7,7 @@ import { isFunction, toArray } from '../lib/std.js'
  *
  * @template T
  * @param {(next: T, previous: T) => T} fn
+ * @returns {(next?: T) => T}
  * @url https://pota.quack.uy/use/selector/usePrevious
  */
 export function usePrevious(fn) {
