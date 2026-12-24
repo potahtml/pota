@@ -16,6 +16,7 @@ import { document, documentElement, getValueElement } from './dom.js'
  *
  * @param {DOMElement
  * 	| ((e: PointerEvent, node: DOMElement) => DOMElement)} [target]
+ * @returns {(node: DOMElement) => Function}
  * @url https://pota.quack.uy/use/fullscreen
  */
 export const fullscreen = target => node =>

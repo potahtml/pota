@@ -35,10 +35,19 @@ export const isEditable = node => {
 	)
 }
 
+/**
+ * Focuses the form control that follows `node`, and stops `e` when
+ * there is one.
+ *
+ * @param {Element & { form?: HTMLFormElement | null }} node
+ * @param {Pick<Event, 'preventDefault' | 'stopPropagation'>} e
+ * @url https://pota.quack.uy/use/form/focusNextInput
+ */
 export function focusNextInput(node, e) {
 	const { form } = node
 	if (form) {
-		const { elements } = form
+		const elements =
+			/** @type {HTMLCollectionOf<HTMLElement>} */ (form.elements)
 
 		for (let i = 0; i < elements.length; i++) {
 			let element = elements[i]
@@ -56,12 +65,27 @@ export function focusNextInput(node, e) {
 	}
 }
 
+/**
+ * Collects the fields of a form into `object`, fields sharing a name
+ * into an array.
+ *
+ * @template {object} [T={}]
+ * @param {DOMElement} form - The `<form>`, as an untyped `ref()` gives
+ *   it too
+ * @param {T} [object] - Object to fill, a new one by default
+ * @param {DOMElement | null} [submitter] - Submit button to include
+ * @returns {T & Record<string, any>}
+ * @url https://pota.quack.uy/use/form/form2object
+ */
 export function form2object(
 	form,
 	object = empty(),
 	submitter = undefined,
 ) {
-	const formData = new FormData(form, submitter)
+	const formData = new FormData(
+		/** @type {HTMLFormElement} */ (form),
+		/** @type {HTMLElement} */ (submitter),
+	)
 	for (const [key, value] of formData) {
 		if (hasOwn(object, key)) {
 			const entry = object[key]
@@ -76,9 +100,20 @@ export function form2object(
 	return object
 }
 
+/**
+ * Writes the values of `object` into the fields of a form, matched by
+ * name.
+ *
+ * @param {ParentNode} form
+ * @param {object} object
+ * @url https://pota.quack.uy/use/form/object2form
+ */
 export function object2form(form, object) {
 	for (const [name, value] of entries(object)) {
-		const fields = form.querySelectorAll('[name=' + name + ']')
+		const fields =
+			/** @type {NodeListOf<HTMLInputElement & { options?: HTMLOptionsCollection }>} */ (
+				form.querySelectorAll('[name=' + name + ']')
+			)
 
 		for (const field of fields) {
 			switch (field.type) {

@@ -134,15 +134,22 @@ export function timing(fn) {
 }
 
 /**
+ * @typedef {{
+ * 	start: () => TimeoutControls
+ * 	stop: () => void
+ * }} TimeoutControls
+ */
+
+/**
  * Creates a `setTimeout` that autodisposes. The `delay` could be
  * reactive. The timeout is NOT started automatically.
  *
- * @template T
- * @param {(...args: unknown[]) => void} callback - Callback to run
- *   once delay completes
+ * @template {unknown[]} A
+ * @param {(...args: A) => void} callback - Callback to run once delay
+ *   completes
  * @param {Accessor<number>} delay - Delay number or signal
- * @param {unknown[]} args - Arguments to pass to the callback
- * @returns {{ start: Function; stop: Function }}
+ * @param {A} args - Arguments to pass to the callback
+ * @returns {TimeoutControls}
  * @url https://pota.quack.uy/use/time/useTimeout
  */
 export function useTimeout(callback, delay, ...args) {
@@ -230,6 +237,16 @@ export function useElapsed(timestamp) {
 }
 
 /**
+ * @typedef {{
+ * 	elapsed: () => number
+ * 	running: () => boolean
+ * 	start: () => Stopwatch
+ * 	stop: () => Stopwatch
+ * 	reset: () => Stopwatch
+ * }} Stopwatch
+ */
+
+/**
  * Reactive stopwatch. Counts elapsed milliseconds while running;
  * `stop()` pauses (preserving the accumulated total), `start()`
  * resumes, `reset()` zeros it. The `elapsed` accessor updates on a
@@ -240,13 +257,7 @@ export function useElapsed(timestamp) {
  * Auto-cleans on scope dispose via the underlying `useTimeout`.
  *
  * @param {{ autoStart?: boolean; interval?: number }} [opts]
- * @returns {{
- * 	elapsed: () => number
- * 	running: () => boolean
- * 	start: () => any
- * 	stop: () => any
- * 	reset: () => any
- * }}
+ * @returns {Stopwatch}
  * @url https://pota.quack.uy/use/time/useStopwatch
  */
 export function useStopwatch(opts) {

@@ -23,6 +23,23 @@ ground truth (see the end).
 moving to, then apply every change below tagged with a version in that
 range. The big, every-app migrations follow.
 
+## `store()` requires an object in its types (0.22.238)
+
+`store(source)` was published as accepting `unknown`; its type now
+requires an object, as documented. Types only — the runtime is
+unchanged. For a primitive use a [signal](https://pota.quack.uy/signal):
+
+```ts
+// before
+const [count, setCount] = store(0)
+
+// after
+const count = signal(0) // count.read(), count.write(1)
+```
+
+The `pota/use/*` helpers also declare real types where they had `any`,
+so TypeScript may now report a wrong argument it used to let through.
+
 ## `createPartial` — inlined DOM walk (0.22.236)
 
 The compiled JSX output navigates the cloned template directly

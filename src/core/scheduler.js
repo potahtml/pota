@@ -88,7 +88,7 @@ export const onDone = fn => add(4, fn)
 /**
  * Registers a callback that runs when all async tasks complete.
  *
- * @param {() => void} fn
+ * @type {(fn: () => void) => void}
  * @url https://pota.quack.uy/readyAsync
  */
 export const readyAsync = asyncTracking.ready

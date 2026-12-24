@@ -166,7 +166,9 @@ function Factory(value) {
 								props,
 							),
 						)
-					: markComponent(value)
+					: markComponent(
+							/** @type {(props?: JSX.Props<T>) => JSX.Element} */ (value),
+						)
 		}
 		default: {
 			if (value instanceof Element) {

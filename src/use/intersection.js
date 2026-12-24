@@ -71,6 +71,7 @@ export const onVisible = (node, fn, opts) => {
  *
  * @param {(entry: IntersectionObserverEntry) => void} handler
  * @param {IntersectionObserverInit & { once?: boolean }} [opts]
+ * @returns {(node: Element) => void}
  * @url https://pota.quack.uy/use/intersection/visible
  */
 export const visible = (handler, opts) => node =>

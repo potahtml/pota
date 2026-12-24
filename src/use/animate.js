@@ -76,6 +76,7 @@ export const stopAnimations = element => {
  * silently because reading their `cssRules` throws. Intended for
  * inspection / tooling, not for runtime use.
  *
+ * @returns {Record<string, CSSRuleList>}
  * @url https://pota.quack.uy/use/animate/documentKeyframes
  */
 export const documentKeyframes = () => {
@@ -99,13 +100,20 @@ export const documentKeyframes = () => {
 }
 
 /**
+ * @typedef {{
+ * 	start: () => AnimationFrameControls
+ * 	stop: () => AnimationFrameControls
+ * }} AnimationFrameControls
+ */
+
+/**
  * Drives `fn(timestamp)` once per animation frame. Mirrors the shape
  * of {@link useTimeout}: returns `{start, stop}`, does NOT start
  * automatically, auto-stops on scope dispose. `fn` may call `stop()`
  * (or `start()`) to break out of or restart the loop synchronously.
  *
  * @param {(timestamp: DOMHighResTimeStamp) => void} fn
- * @returns {{ start: () => any; stop: () => any }}
+ * @returns {AnimationFrameControls}
  * @url https://pota.quack.uy/use/animate/useAnimationFrame
  */
 export function useAnimationFrame(fn) {

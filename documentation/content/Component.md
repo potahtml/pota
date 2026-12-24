@@ -29,6 +29,11 @@ call.
 
 **Returns:** a component function `(props?) => JSX.Element`.
 
+In TypeScript, preset props for a literal tag such as `'div'` are
+checked against that tag, and any `data-*` prop is accepted. When the
+tag is only known at runtime (typed as `string`), the preset props are
+not checked against a tag.
+
 ## Examples
 
 ### Component with fixed props

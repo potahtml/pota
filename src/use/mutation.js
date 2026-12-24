@@ -57,6 +57,7 @@ export const onMutations = (node, fn, init) =>
  *
  * @param {(records: MutationRecord[]) => void} handler
  * @param {MutationObserverInit} [init]
+ * @returns {(node: Node) => void}
  * @url https://pota.quack.uy/use/mutation/mutated
  */
 export const mutated = (handler, init) => node =>

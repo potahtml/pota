@@ -15,7 +15,7 @@ export const CSSStyleSheet = window.CSSStyleSheet
  * highlighting in js
  *
  * @param {TemplateStringsArray} template
- * @param {...any} values
+ * @param {...unknown} values
  * @returns {CSSStyleSheet}
  * @url https://pota.quack.uy/use/css
  */
@@ -25,8 +25,7 @@ export const css = (template, ...values) =>
 /**
  * Creates a stylesheet from a css string
  *
- * @param {string} css
- * @returns {CSSStyleSheet}
+ * @type {(css: string) => CSSStyleSheet}
  * @url https://pota.quack.uy/use/css/sheet
  */
 export const sheet = withCache(css => {
@@ -96,8 +95,7 @@ export function addStyleSheets(document, styleSheets = []) {
  * fire a request for each external sheet when used in more than one
  * custom element. Also, all reference the same object.
  *
- * @param {Document | ShadowRoot} document
- * @param {string} text
+ * @type {(document: Document | ShadowRoot, text: string) => void}
  * @url https://pota.quack.uy/use/css/addStyleSheetExternal
  */
 export const addStyleSheetExternal = withState(

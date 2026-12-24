@@ -18,6 +18,7 @@ import { document } from './dom.js'
  * 	| boolean
  * 	| string
  * 	| number} value
+ * @returns {(node: DOMElement) => Function}
  * @url https://pota.quack.uy/use/clipboard
  */
 export const clipboard = value => node =>
@@ -50,6 +51,7 @@ export const clipboard = value => node =>
  * 	event: ClipboardEvent,
  * 	node: Element,
  * ) => void} [handler]
+ * @returns {(node: DOMElement) => Function}
  * @url https://pota.quack.uy/use/clipboard/pasteText
  */
 export const pasteText = handler => node =>
@@ -89,6 +91,7 @@ export const pasteText = handler => node =>
  * 	event: ClipboardEvent,
  * 	node: Element,
  * ) => void} handler
+ * @returns {(node: DOMElement) => Function}
  * @url https://pota.quack.uy/use/clipboard/pasteFiles
  */
 export const pasteFiles = handler => node =>

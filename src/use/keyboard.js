@@ -45,6 +45,7 @@ const parse = combo => {
  *
  * @param {string} combo
  * @param {(e: KeyboardEvent, node: Element) => void} handler
+ * @returns {(node: DOMElement) => Function}
  * @url https://pota.quack.uy/use/keyboard/shortcut
  */
 export const shortcut = (combo, handler) => {

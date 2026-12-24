@@ -80,6 +80,7 @@ export const scrollToTop = () =>
  * Ref factory: scrolls the element into view once it is mounted.
  *
  * @param {boolean | ScrollIntoViewOptions} [opts]
+ * @returns {(node: Element) => void}
  * @url https://pota.quack.uy/use/scroll/scrollIntoView
  */
 export const scrollIntoView = opts => node => {

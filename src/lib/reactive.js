@@ -662,7 +662,7 @@ Pota[$isClass] = undefined
 /**
  * Returns true if the `value` is a `Component`
  *
- * @param {any} value
+ * @param {unknown} value
  * @returns {boolean}
  * @url https://pota.quack.uy/isComponent
  */
@@ -705,12 +705,14 @@ export function makeCallback(children) {
 
 	return isArray(childrenMaybeArray)
 		? markComponent((...args) =>
-				childrenMaybeArray.map(child =>
-					isFunction(child)
-						? $isComponent in child
-							? untrack(() => child(...args))
-							: child(...args)
-						: child,
+				/** @type {T} */ (
+					childrenMaybeArray.map(child =>
+						isFunction(child)
+							? $isComponent in child
+								? untrack(() => child(...args))
+								: child(...args)
+							: child,
+					)
 				),
 			)
 		: markComponent((...args) =>
@@ -730,6 +732,9 @@ export function makeCallback(children) {
  * Components and callbacks are untracked and wont go in effects to
  * avoid re-rendering if signals are used in the components body
  *
+ * @template {Function} T
+ * @param {T} fn
+ * @returns {T}
  * @url https://pota.quack.uy/markComponent
  */
 export function markComponent(fn) {

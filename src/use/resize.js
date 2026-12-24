@@ -87,6 +87,7 @@ export const onElementSize = (node, fn) =>
  * `ResizeObserverEntry` whenever the element resizes.
  *
  * @param {(entry: ResizeObserverEntry) => void} handler
+ * @returns {(node: Element) => void}
  * @url https://pota.quack.uy/use/resize
  */
 export const resize = handler => node => onElementSize(node, handler)

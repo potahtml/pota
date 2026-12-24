@@ -567,3 +567,61 @@ import {
 const vis: boolean = isDocumentVisible()
 onDocumentVisible(v => {})
 const visState = useDocumentVisible()
+
+// ============================================
+// Ref factories and controls keep their types
+// ============================================
+
+import { documentKeyframes, useAnimationFrame } from 'pota/use/animate'
+import { clickOutside, escape } from 'pota/use/clickoutside'
+import { clipboard, pasteFiles, pasteText } from 'pota/use/clipboard'
+import { addStyleSheetExternal } from 'pota/use/css'
+import { walkElements } from 'pota/use/dom'
+import { useFaviconBadge } from 'pota/use/favicon'
+import { fullscreen } from 'pota/use/fullscreen'
+import { visible } from 'pota/use/intersection'
+import { shortcut, submitOnCtrlEnter } from 'pota/use/keyboard'
+import { mutated } from 'pota/use/mutation'
+import { resize } from 'pota/use/resize'
+import { scrollIntoView } from 'pota/use/scroll'
+import { useStopwatch } from 'pota/use/time'
+
+const refs = (
+	<>
+		<div use:ref={clickOutside((e, node) => node.id)} />
+		<div use:ref={escape(e => e.key)} />
+		<button use:ref={clipboard(e => e.clientX)} />
+		<input use:ref={pasteText(text => text.trim())} />
+		<input use:ref={pasteFiles(files => files[0].name)} />
+		<svg use:ref={fullscreen()} />
+		<img use:ref={visible(entry => entry.isIntersecting)} />
+		<input use:ref={shortcut('mod+k', e => e.key)} />
+		<textarea use:ref={submitOnCtrlEnter(e => e.key)} />
+		<div use:ref={mutated(records => records.length)} />
+		<div use:ref={resize(entry => entry.contentRect)} />
+		<div use:ref={scrollIntoView({ block: 'center' })} />
+	</>
+)
+
+// @ts-expect-error a ref takes an element
+scrollIntoView()('not an element')
+
+const keyframes: CSSRuleList = documentKeyframes()['spin']
+useAnimationFrame(() => {}).start().stop()
+const walked: Element[] = walkElements(document, 10)
+addStyleSheetExternal(document, 'https://example.com/app.css')
+// @ts-expect-error the css is a string
+sheet(1)
+
+useFaviconBadge(3)
+useFaviconBadge(() => '9+')
+// @ts-expect-error not a badge
+useFaviconBadge(() => ({}))
+
+const stopwatchMs: number = useStopwatch().start().stop().elapsed()
+
+useTimeout((a, b) => a.trim() + b.toFixed(), 100, 'a', 1).start()
+
+// form2object keeps the type of the object it fills
+const filled: { name: string } = form2object(form, { name: '' })
+const looseField: string = form2object(form).name

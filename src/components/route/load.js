@@ -19,7 +19,7 @@ import { scroll } from './scroll.js'
  * @url https://pota.quack.uy/components/load
  */
 export function load(component, tries = 0) {
-	return markComponent(() => {
+	const loader = () => {
 		/**
 		 * `owned` preserves the owner across the async boundary so the
 		 * loaded component renders in the correct reactive scope.
@@ -49,5 +49,6 @@ export function load(component, tries = 0) {
 						}
 					}),
 			)
-	})
+	}
+	return markComponent(/** @type {C} */ (loader))
 }

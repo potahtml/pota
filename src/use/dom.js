@@ -245,11 +245,9 @@ export const getDocumentForElement = node => {
 /**
  * Traverses element nodes depth-first collecting up to `max` results.
  *
- * @param {TreeWalker} walk
- * @param {Node} node
- * @param {number} [max=Infinity] Default is `Infinity`
- * @param {Node[]} [nodes=[]] Default is `[]`
- * @returns {Node[]}
+ * `max` defaults to `Infinity` and `nodes` to a new array.
+ *
+ * @type {(node: Node, max?: number, nodes?: Element[]) => Element[]}
  * @url https://pota.quack.uy/use/dom/walkElements
  */
 export const walkElements = function (
