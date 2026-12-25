@@ -2,7 +2,7 @@
 // Going back or forward returns to where the page was scrolled, and a
 // new navigation scrolls as usual.
 
-import { body, sleep, test } from '#test'
+import { body, macrotask, sleep, test } from '#test'
 
 import { render, signal } from 'pota'
 import { load, Route } from 'pota/components'
@@ -16,14 +16,19 @@ const Tall = props => (
 	<div id={props.id} style={{ height: props.height + 'px' }} />
 )
 
-const scrollTo = async top => {
+// tabs behind others get few frames, so wait for one only when needed
+const frame = () =>
+	new Promise(resolve => requestAnimationFrame(resolve))
+
+const scrollTo = top => {
 	window.scrollTo(0, top)
-	await sleep(50)
+	// the browser sends it with the next frame
+	window.dispatchEvent(new Event('scroll'))
 }
 
 const go = async href => {
 	await navigate(href)
-	await sleep(50)
+	await macrotask()
 }
 
 const traverse = async delta => {
@@ -31,7 +36,7 @@ const traverse = async delta => {
 	addEventListener('popstate', resolve, { once: true })
 	history.go(delta)
 	await promise
-	await sleep(50)
+	await macrotask()
 }
 const back = () => traverse(-1)
 
@@ -56,10 +61,10 @@ await test('Route - going back and forward returns to the position', async expec
 	)
 
 	await go(a)
-	await scrollTo(900)
+	scrollTo(900)
 	await go(b)
 	expect(window.scrollY).toBe(0)
-	await scrollTo(400)
+	scrollTo(400)
 
 	await back()
 	expect(window.scrollY).toBe(900)
@@ -81,7 +86,7 @@ await test('Route - a new navigation to a url visited before goes to the top', a
 	)
 
 	await go(a)
-	await scrollTo(900)
+	scrollTo(900)
 	await go(b)
 	await go(a)
 	expect(window.scrollY).toBe(0)
@@ -102,7 +107,7 @@ await test('Route - going back waits for content that is still loading', async e
 	)
 
 	await go(a)
-	await scrollTo(900)
+	scrollTo(900)
 	await go(b)
 	height.write(10)
 
@@ -110,7 +115,7 @@ await test('Route - going back waits for content that is still loading', async e
 	expect(window.scrollY).toBe(0)
 
 	height.write(5000)
-	await sleep(100)
+	await frame()
 	expect(window.scrollY).toBe(900)
 
 	dispose()
@@ -129,15 +134,15 @@ await test('Route - user input stops holding the position', async expect => {
 	)
 
 	await go(a)
-	await scrollTo(900)
+	scrollTo(900)
 	await go(b)
 	await back()
 	expect(window.scrollY).toBe(900)
 
 	window.dispatchEvent(new WheelEvent('wheel'))
-	await scrollTo(300)
+	scrollTo(300)
 	height.write(7000)
-	await sleep(100)
+	await frame()
 	expect(window.scrollY).toBe(300)
 
 	// and the position chosen by the user is the one remembered
@@ -163,7 +168,7 @@ await test('Route - the position wins over the hash and `scroll` when going back
 
 	await go(a + '#restore-hash')
 	expect(window.scrollY >= 2000).toBe(true)
-	await scrollTo(500)
+	scrollTo(500)
 	await go(b)
 	await back()
 	expect(window.scrollY).toBe(500)
@@ -188,11 +193,12 @@ await test('load - a component loaded after going back keeps the position', asyn
 
 	await go(a)
 	await sleep(150)
-	await scrollTo(900)
+	scrollTo(900)
 	await go(b)
 	expect(body()).toBe('b')
 	await back()
 	await sleep(150)
+	await frame()
 	expect(window.scrollY).toBe(900)
 
 	dispose()
