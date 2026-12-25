@@ -9,7 +9,7 @@ desc: Lazy-load a route component via dynamic import, with retries.
 
 `load(() => import('./Page.js'))` returns a marked component that
 fetches the module the first time it renders, rendering its default
-export. On a network error it retries (up to nine times, waiting five
+export with the props it was given. On a network error it retries (up to nine times, waiting five
 seconds between attempts); once the module commits it scrolls to the
 URL hash, falling back to the `scroll` selectors of the enclosing
 [`<Route>`](/components/Route). Most useful inside a `<Route>` so

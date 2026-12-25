@@ -51,6 +51,53 @@ await test('load - resolves a dynamic import and renders its default export', as
 	await reset()
 })
 
+await test('load - passes its props to the loaded component', async expect => {
+	await reset()
+
+	/** @param {{ name: string, children?: JSX.Element }} props */
+	const Greet = props => (
+		<p>
+			{props.name}: {props.children}
+		</p>
+	)
+	const Lazy = load(() => Promise.resolve({ default: Greet }))
+
+	const dispose = render(<Lazy name="ada">hello</Lazy>)
+	await macrotask()
+
+	expect(body()).toBe('<p>ada: hello</p>')
+
+	dispose()
+	await reset()
+})
+
+await test('load - passes its props to a component loaded on a retry', async expect => {
+	await reset()
+	const originalSetTimeout = window.setTimeout
+	// the wait between attempts is longer than a test may take
+	window.setTimeout = (fn, ms, ...args) =>
+		originalSetTimeout(fn, ms >= 1000 ? 0 : ms, ...args)
+	let attempts = 0
+
+	/** @param {{ name: string }} props */
+	const Greet = props => <p>{props.name}</p>
+	const Lazy = load(() =>
+		++attempts < 3
+			? Promise.reject(new Error('network error'))
+			: Promise.resolve({ default: Greet }),
+	)
+
+	const dispose = render(<Lazy name="ada" />)
+	await sleepLong()
+	window.setTimeout = originalSetTimeout
+
+	expect(attempts).toBe(3)
+	expect(body()).toBe('<p>ada</p>')
+
+	dispose()
+	await reset()
+})
+
 await test('load - retries on failure and eventually renders error string', async expect => {
 	await reset()
 	let attempts = 0

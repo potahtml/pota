@@ -19,7 +19,7 @@ import { scroll } from './scroll.js'
  * @url https://pota.quack.uy/components/load
  */
 export function load(component, tries = 0) {
-	const loader = () => {
+	const loader = props => {
 		/**
 		 * `owned` preserves the owner across the async boundary so the
 		 * loaded component renders in the correct reactive scope.
@@ -31,7 +31,7 @@ export function load(component, tries = 0) {
 			.then(r => {
 				fn = () => {
 					readyAsync(() => scroll(useRoute()))
-					return r.default()
+					return r.default(props)
 				}
 				return withOwner
 			})
@@ -39,7 +39,7 @@ export function load(component, tries = 0) {
 				e =>
 					new Promise(resolve => {
 						if (tries++ < 9) {
-							fn = () => load(component, tries)
+							fn = () => load(component, tries)(props)
 							useTimeout(() => resolve(withOwner), 5000).start()
 						} else {
 							fn = () => {
