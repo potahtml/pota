@@ -5,15 +5,17 @@ import {
 	scrollToTop,
 } from '../../use/scroll.js'
 import { useRoute } from './context.js'
+import { isRestored } from './restore.js'
 
 /**
  * Scroll to hash first, if doesnt, scroll to positions defined by the
- * Routes.
+ * Routes. Going back or forward keeps the position restored instead.
  *
  * @param {import('#type/Route.d.ts').Context} context
  */
 export function scroll(context) {
 	if (
+		!isRestored() &&
 		!scrollToLocationHash() &&
 		!useRoute.walk(context => {
 			if (context.scroll) {

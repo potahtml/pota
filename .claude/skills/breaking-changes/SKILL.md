@@ -23,6 +23,13 @@ ground truth (see the end).
 moving to, then apply every change below tagged with a version in that
 range. The big, every-app migrations follow.
 
+## Back and forward restore the scroll position (0.22.240)
+
+`Route` used to scroll to the hash, its `scroll` selectors or the top
+on every navigation. Going back or forward now returns to where the
+page was scrolled when it was left. Remove any code of your own that
+restores the position on `popstate`.
+
 ## `store()` requires an object in its types (0.22.238)
 
 `store(source)` was published as accepting `unknown`; its type now

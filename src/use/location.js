@@ -22,6 +22,12 @@ import {
 import { useTimeout } from './time.js'
 
 import { useRoute } from '../components/route/context.js'
+import {
+	resetPosition,
+	restorePosition,
+	savedPosition,
+	trackPositions,
+} from '../components/route/restore.js'
 import { document } from './dom.js'
 import { preventDefault } from './event.js'
 
@@ -175,6 +181,7 @@ function navigateInternal(href, options) {
 		? history.replaceState(null, '', href)
 		: history.pushState(null, '', href)
 
+	resetPosition()
 	locationSignal.write(wLocation.href)
 
 	if (optional(options.scroll)) {
@@ -224,6 +231,7 @@ export function navigateSync(href, options) {
 	options?.replace
 		? history.replaceState(null, '', href)
 		: history.pushState(null, '', href)
+	resetPosition()
 	locationSignal.write(wLocation.href)
 }
 
@@ -245,18 +253,26 @@ export function addListeners() {
 
 		addEventListener('hashchange', onLocationChange)
 		addEventListener('popstate', onLocationChange)
+
+		trackPositions()
 	}
 }
 
 /**
  * Handles browser history changes (back/forward buttons) Fixes Chrome
- * title bug and ensures navigation is allowed
+ * title bug and ensures navigation is allowed. Returns to where the
+ * page was scrolled when it was left.
  *
  * @returns {Promise<void>}
  */
 async function onLocationChange() {
+	// read before waiting, the browser may scroll in the meantime
+	const top = savedPosition()
+
 	if (await canNavigate(wLocation.href)) {
 		locationSignal.write(wLocation.href)
+		// routes scroll in a microtask, by then they know not to
+		top === undefined ? resetPosition() : restorePosition(top)
 	} else {
 		history.pushState(null, '', location.href())
 	}

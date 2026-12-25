@@ -98,7 +98,7 @@ await test('load - passes its props to a component loaded on a retry', async exp
 	await reset()
 })
 
-await test('load - retries on failure and eventually renders error string', async expect => {
+await test('load - attempts an import that fails', async expect => {
 	await reset()
 	let attempts = 0
 

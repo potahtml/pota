@@ -30,6 +30,15 @@ Pair with [`<A>`](/components/A) for route-aware links and
 | `scroll?`   | `string \| string[]`     | selector(s) to scroll into view when the route matches — the URL hash wins first, then these selectors, then the top of the page.                                                                |
 | `children?` | `JSX.Element`            | what to render when the route matches.                                                                                                                                                           |
 
+## Scroll position
+
+Navigating to a route scrolls to the URL hash, the `scroll` selectors
+or the top of the page. Going back or forward returns to where the
+page was scrolled when it was left instead. While content is still
+loading the position is held for a few seconds, until the user
+scrolls, clicks or types. Positions are kept in memory, so they are
+lost when the page is reloaded.
+
 ## Nested routes and params
 
 Child `<Route>`s match relative to their parent's `path`, so paths
