@@ -23,8 +23,8 @@ Very customizable, you are in control.
 npx degit potahtml/templates/rollup-js pota-rollup-js-project
 cd pota-rollup-js-project
 npm install --include=dev
-npm run dev
-npm run serve
+npm run dev # rebuilds on changes, keep it running
+npm run serve # in another terminal
 ```
 
 ## Vite (JavaScript)
@@ -32,6 +32,15 @@ npm run serve
 ```bash
 npx degit potahtml/templates/vite-js pota-vite-js-project
 cd pota-vite-js-project
+npm install --include=dev
+npm run dev
+```
+
+## Vite (TypeScript)
+
+```bash
+npx degit potahtml/templates/vite-ts pota-vite-ts-project
+cd pota-vite-ts-project
 npm install --include=dev
 npm run dev
 ```

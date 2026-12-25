@@ -77,19 +77,6 @@ function run() {
 					`"pota/use/${x.replace(/\.js$/, '')}": "/modules/pota/src/use/${x}"`,
 			)
 
-		const lib = readdir('./src/lib')
-			.filter(
-				x =>
-					x.endsWith('.js') &&
-					!x.endsWith('solid.js') &&
-					!x.endsWith('std.js') &&
-					!x.endsWith('reactive.js'),
-			)
-			.map(
-				x =>
-					`"pota/${x.replace(/.js$/, '')}": "/modules/pota/src/lib/${x}"`,
-			)
-
 		changedSomething.push(
 			write(
 				'./generated/docs/importmap.json',
@@ -97,7 +84,6 @@ function run() {
 
 "pota": "/modules/pota/src/exports.js",
 
-"pota/babel-preset": "/modules/pota/babel-preset/babel-preset.js",
 "pota/jsx-runtime": "/modules/pota/src/jsx/jsx-runtime.js",
 "pota/jsx-dev-runtime": "/modules/pota/src/jsx/jsx-runtime.js",
 
@@ -107,7 +93,8 @@ function run() {
 
 ${use.join(',\n')},
 
-${lib.join(',\n')},
+"pota/dev": "/modules/pota/src/dev.js",
+"pota/store": "/modules/pota/src/lib/store.js",
 
 "color-bits": "/modules/pota/generated/docs/color-bits/index.js",
 "color-bits/string": "/modules/pota/generated/docs/color-bits/string.js"
